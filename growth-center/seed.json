@@ -1,0 +1,495 @@
+{
+ "bets": [
+  {
+   "id": "B1",
+   "rank": 1,
+   "name": "Commitment Pass",
+   "concept": "Registration becomes booking a timed entry slot for your squad (a small, public commitment), then WhatsApp reminders at T-7/T-3/T-1 with a one-tap 'activate my pass', a nearest-station card, and waitlist backfill from unactivated slots. The slots also spread crowds across the day.",
+   "why": "2025 lost 575 confirmed registrants (23%) between confirmation and the gate, worst on Paid Social and Creator Partners (59–60% show vs 86–92% on group channels). Reminders cut free-event no-shows by 15–30% (Ticket Fairy). Cost: ~3,100 registrants × 4 messages × ₹0.12–0.86 per WhatsApp message = ₹1.5k–11k, plus platform fee.",
+   "campaigns": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07"
+   ],
+   "owner_id": "T06",
+   "budget_inr": 15000,
+   "base_visitors": 120,
+   "stretch_visitors": 253,
+   "timeline": "Build weeks 1–2, run from T-21 days to event",
+   "test": "70/30 randomised holdout. Read the pass-activation gap at T-3 (leading), then release the holdout so the learning costs ~15 attendees, not ~40. Final show-rate lift is read after the event for next year. MDE ≈ 4.6 pts at ~2,200 vs ~940.",
+   "kpis": [
+    "Pass activation (reconfirm) rate",
+    "Reminder opt-out rate",
+    "Show rate, treatment vs holdout"
+   ],
+   "scale": "Activation lift ≥ 6 pts (above the 4.6 pt detectable effect) → release holdout, add waitlist backfill",
+   "change": "Lift 0–6 pts (inconclusive or small) → change send time and copy, keep testing",
+   "stop": "Lift ≤ 0 or opt-out > 3% per send → stop, keep a single T-1 reminder",
+   "impact": 6,
+   "confidence": 9,
+   "ease": 9,
+   "status": "scaling",
+   "depends_on": [],
+   "incremental_inr": 15000,
+   "metric": {
+    "name": "Pass-activation lift, treatment − holdout",
+    "unit": "pts",
+    "direction": "higher",
+    "scale": 6,
+    "stop": 0,
+    "guardrail": {
+     "name": "Opt-out per send",
+     "unit": "%",
+     "max": 3
+    },
+    "read": "T-3 days",
+    "power": "MDE ≈ 5 pts with ~2,200 vs ~940 registrants (70/30)."
+   },
+   "log": [
+    {
+     "id": "demo-2025040972",
+     "date": "2025-04-09",
+     "value": 7.2,
+     "guard": 1.1,
+     "n": 3100,
+     "note": "DEMO reading (illustrative, not from the dataset). Activation 68% treatment vs 61% holdout.",
+     "source": "demo",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "rank": 2,
+   "name": "College Cup",
+   "concept": "Institution-first: sign the cultural/tech committees of 30 colleges (40 stretch) as Fest Captains, capped by coordinator bandwidth (4 × 10). A College Cup league scores colleges on verified attendees, not sign-ups (winner gets a headline stage slot), plus squad passes and campus qualifiers.",
+   "why": "College Partnerships: ₹81 per verified attendee and 92% show in 2025. Modelled as colleges × registrations per college (30, from 450 registrations over an assumed 15 colleges; later waves at 80%), not as more money = more partners.",
+   "campaigns": [
+    "C04",
+    "C01"
+   ],
+   "owner_id": "T03",
+   "budget_inr": 116000,
+   "base_visitors": 357,
+   "stretch_visitors": 576,
+   "timeline": "Wave 1: 10 colleges by week 3; wave 2: +20 (base) or +30 (stretch) by week 6",
+   "test": "Two waves. Wave 1 = 10 colleges. Judge each college against the 2025 ramp curve (only 16% of College Partnerships' registrations had arrived by week 3, 20% by week 5, 39% by week 7) so late converters are not cut early.",
+   "kpis": [
+    "Registrations per college vs 2025 ramp (index)",
+    "Projected ₹ per attendee",
+    "Squad-pass share of registrations"
+   ],
+   "scale": "Ramp index ≥ 1.0 at week 5 (≥ 6 registrations per college) and projected ≤ ₹130 per attendee → sign wave 2",
+   "change": "Index 0.6–1.0 → swap the captain or add a campus qualifier",
+   "stop": "Index < 0.6 at week 5 (< 3.6 per college) → stop paid support for that college",
+   "impact": 9,
+   "confidence": 8,
+   "ease": 6,
+   "status": "scaling",
+   "depends_on": [],
+   "incremental_inr": 43000,
+   "metric": {
+    "name": "Registrations per college vs 2025 ramp",
+    "unit": "index",
+    "direction": "higher",
+    "scale": 1.0,
+    "stop": 0.6,
+    "guardrail": {
+     "name": "Projected ₹ per attendee",
+     "unit": "₹",
+     "max": 130
+    },
+    "read": "Week 5 of each wave",
+    "power": "Per-college counts are small; read the wave as a whole, and individual colleges only for stop calls."
+   },
+   "log": [
+    {
+     "id": "demo-20250304072",
+     "date": "2025-03-04",
+     "value": 0.72,
+     "guard": 112,
+     "n": 10,
+     "note": "DEMO reading (illustrative, not from the dataset). Wave 1, week 5: 4.3 registrations per college vs 6 expected.",
+     "source": "demo",
+     "demo": true
+    },
+    {
+     "id": "demo-20250318115",
+     "date": "2025-03-18",
+     "value": 1.15,
+     "guard": 96,
+     "n": 10,
+     "note": "DEMO reading (illustrative, not from the dataset). After two campus qualifiers.",
+     "source": "demo",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "rank": 3,
+   "name": "Squad Referrals",
+   "concept": "Every confirmed registrant gets a personal invite link. Status rewards: 3 friends registered = fast-lane entry (free), 5 = merch + backstage slot (~₹80 merch × ~4% of registrants ≈ ₹10k inside the ₹35k), weekly college leaderboard.",
+   "why": "Student Referrals cost ₹69 per verified attendee with an 86% show rate in 2025, and a loop compounds: each new registrant can recruit the next.",
+   "campaigns": [
+    "C05"
+   ],
+   "owner_id": "T06",
+   "budget_inr": 35000,
+   "base_visitors": 278,
+   "stretch_visitors": 644,
+   "timeline": "Launch week 2, run to T-3 days",
+   "test": "A/B the reward ladder (status rewards vs a merch-only reward) on alternating weeks; measure k-factor = referred registrations ÷ active referrers.",
+   "kpis": [
+    "Share rate (registrants who send ≥1 invite)",
+    "k-factor",
+    "Referred registrants' show rate"
+   ],
+   "scale": "k ≥ 0.15 by week 3 → add a college-vs-college leaderboard prize",
+   "change": "k 0.05–0.15 → change the reward or invite copy",
+   "stop": "k < 0.05 after two reward variants → move budget to Bet 2",
+   "impact": 8,
+   "confidence": 6,
+   "ease": 8,
+   "status": "testing",
+   "depends_on": [
+    "B1",
+    "B2"
+   ],
+   "incremental_inr": 16000,
+   "metric": {
+    "name": "k-factor (referred registrations ÷ active referrers)",
+    "unit": "",
+    "direction": "higher",
+    "scale": 0.15,
+    "stop": 0.05,
+    "guardrail": {
+     "name": "Referred registrants who reconfirm",
+     "unit": "%",
+     "min": 60
+    },
+    "read": "Week 3",
+    "power": "A ratio, not a test; read weekly."
+   },
+   "log": [
+    {
+     "id": "demo-20250305009",
+     "date": "2025-03-05",
+     "value": 0.09,
+     "guard": 71,
+     "n": 420,
+     "note": "DEMO reading (illustrative, not from the dataset). Status rewards variant.",
+     "source": "demo",
+     "demo": true
+    },
+    {
+     "id": "demo-20250312016",
+     "date": "2025-03-12",
+     "value": 0.16,
+     "guard": 68,
+     "n": 460,
+     "note": "DEMO reading (illustrative, not from the dataset). Merch + leaderboard variant.",
+     "source": "demo",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "rank": 4,
+   "name": "Lead Recovery",
+   "concept": "Capture people already looking (SEO pages for 'college fests in Mumbai', community groups) and recover the leaks: nurture identified-but-unregistered people, cancelled registrants and the waitlist with a single, capped sequence.",
+   "why": "In 2025, 825 identified people (23%) never registered and 183 registrations were cancelled (36 later reconfirmed). Organic Search ran at ₹72/visitor and Community Groups at ₹97/visitor with 87–89% show rates.",
+   "campaigns": [
+    "C06",
+    "C07"
+   ],
+   "owner_id": "T04",
+   "budget_inr": 42000,
+   "base_visitors": 161,
+   "stretch_visitors": 254,
+   "timeline": "Weeks 1–10, recovery sequence every Monday",
+   "test": "25% holdout of the unregistered-lead pool. Honest caveat: with ~600 leads the test can only detect ~6 pt differences, so the roll-out decision rests on cost and the opt-out guardrail; pool weeks before reading lift.",
+   "kpis": [
+    "Recovered registrations per week",
+    "Registration rate of 14-day cohort",
+    "Opt-out rate (cap 3%)"
+   ],
+   "scale": "≥ 4 incremental registrations per 100 contacted leads → add a second touch",
+   "change": "2–4 per 100 → change offer (programme preview, friend pass)",
+   "stop": "< 2 per 100 or opt-out > 3% → stop contacting that pool",
+   "impact": 5,
+   "confidence": 7,
+   "ease": 8,
+   "status": "testing",
+   "depends_on": [],
+   "incremental_inr": 12000,
+   "metric": {
+    "name": "Incremental registrations per 100 contacted leads",
+    "unit": "per 100",
+    "direction": "higher",
+    "scale": 4,
+    "stop": 2,
+    "guardrail": {
+     "name": "Opt-out rate",
+     "unit": "%",
+     "max": 3
+    },
+    "read": "Weekly, pooled",
+    "power": "Underpowered (~6 pt MDE at ~600 leads): decide on cost + guardrail."
+   },
+   "log": [
+    {
+     "id": "demo-2025031026",
+     "date": "2025-03-10",
+     "value": 2.6,
+     "guard": 1.8,
+     "n": 600,
+     "note": "DEMO reading (illustrative, not from the dataset). Pooled 3 weeks vs 25% holdout.",
+     "source": "demo",
+     "demo": true
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "rank": 5,
+   "name": "Pay per Attendee",
+   "concept": "Deprioritise. Cut Paid Social and Creator Partners from ₹1.52L to ₹60k: paid social only for retargeting site visitors and lookalikes of verified attendees; creators paid per verified check-in via unique codes, not flat fees.",
+   "why": "55% of 2025 spend bought 27% of attendees: ₹274 and ₹337 per attendee, 59–60% show, 9–12% opt-out. Each rupee moved out loses an attendee at ~₹282 and buys one at ₹58–125 in Bets 1–4.",
+   "campaigns": [
+    "C02",
+    "C03"
+   ],
+   "owner_id": "T04",
+   "budget_inr": 60000,
+   "base_visitors": -326,
+   "stretch_visitors": -326,
+   "timeline": "Re-tool week 1; review at ₹15k spent",
+   "test": "Two retargeting audiences vs one lookalike audience; creators on 3 codes each, with payout only on verified check-ins.",
+   "kpis": [
+    "Projected cost per attendee",
+    "Opt-out rate",
+    "Matured registration rate"
+   ],
+   "scale": "Projected cost per attendee ≤ ₹150 with show ≥ 65% → release up to ₹20k from reserve",
+   "change": "₹150–250 → change audience/creative",
+   "stop": "> ₹250 after ₹15k spend → stop and move the remainder to Bet 2",
+   "impact": 3,
+   "confidence": 6,
+   "ease": 7,
+   "status": "deprioritised",
+   "depends_on": [],
+   "incremental_inr": -92000,
+   "metric": {
+    "name": "Projected ₹ per attendee (paid + creator)",
+    "unit": "₹",
+    "direction": "lower",
+    "scale": 150,
+    "stop": 250,
+    "guardrail": {
+     "name": "Opt-out rate",
+     "unit": "%",
+     "max": 6
+    },
+    "read": "After ₹15k spend",
+    "power": "~150 identified people per ₹15k; treat as directional."
+   },
+   "log": [
+    {
+     "id": "demo-20250301285",
+     "date": "2025-03-01",
+     "value": 285,
+     "guard": 10.4,
+     "n": 155,
+     "note": "DEMO reading (illustrative, not from the dataset). After ₹15k of retargeting.",
+     "source": "demo",
+     "demo": true
+    }
+   ]
+  }
+ ],
+ "tasks": [
+  {
+   "id": "T-seed-01",
+   "title": "Sign wave-1 Fest Captains at 10 colleges",
+   "bet_id": "B2",
+   "campaign_id": "C04",
+   "owner_id": "T03",
+   "due": "2025-02-07",
+   "priority": "high",
+   "status": "done",
+   "source": "plan",
+   "notes": "Western line first: Andheri–Borivali colleges."
+  },
+  {
+   "id": "T-seed-02",
+   "title": "Set up WhatsApp reminders (T-7/T-3/T-1) with a 70/30 holdout until T-3",
+   "bet_id": "B1",
+   "campaign_id": "",
+   "owner_id": "T06",
+   "due": "2025-03-20",
+   "priority": "high",
+   "status": "doing",
+   "source": "plan",
+   "notes": "Use utility templates (~₹0.12/msg). Release holdout after the T-3 activation readout."
+  },
+  {
+   "id": "T-seed-03",
+   "title": "Launch personal invite links + reward ladder",
+   "bet_id": "B3",
+   "campaign_id": "C05",
+   "owner_id": "T06",
+   "due": "2025-02-14",
+   "priority": "high",
+   "status": "done",
+   "source": "plan",
+   "notes": ""
+  },
+  {
+   "id": "T-seed-04",
+   "title": "Re-tool Paid Social to retargeting + attendee lookalikes",
+   "bet_id": "B5",
+   "campaign_id": "C02",
+   "owner_id": "T04",
+   "due": "2025-02-28",
+   "priority": "medium",
+   "status": "todo",
+   "source": "plan",
+   "notes": "Cap at ₹45k total; review at ₹15k."
+  },
+  {
+   "id": "T-seed-05",
+   "title": "Move creators to pay-per-verified-check-in codes",
+   "bet_id": "B5",
+   "campaign_id": "C03",
+   "owner_id": "T05",
+   "due": "2025-03-07",
+   "priority": "medium",
+   "status": "todo",
+   "source": "plan",
+   "notes": ""
+  },
+  {
+   "id": "T-seed-06",
+   "title": "Weekly lead-recovery sequence for identified-but-unregistered people",
+   "bet_id": "B4",
+   "campaign_id": "C07",
+   "owner_id": "T05",
+   "due": "2025-03-03",
+   "priority": "medium",
+   "status": "doing",
+   "source": "plan",
+   "notes": "Cap: one touch per week, stop on opt-out."
+  },
+  {
+   "id": "T-seed-07",
+   "title": "Publish 'college fests in Mumbai, April' SEO pages",
+   "bet_id": "B4",
+   "campaign_id": "C06",
+   "owner_id": "T04",
+   "due": "2025-02-10",
+   "priority": "low",
+   "status": "done",
+   "source": "plan",
+   "notes": ""
+  },
+  {
+   "id": "T-seed-08",
+   "title": "Sign wave-2: +20 colleges (Central & Harbour lines)",
+   "bet_id": "B2",
+   "campaign_id": "C04",
+   "owner_id": "T03",
+   "due": "2025-03-14",
+   "priority": "high",
+   "status": "todo",
+   "source": "plan",
+   "notes": "Only if wave 1's ramp index ≥ 1.0 at week 5 (≥ 6 registrations per college)."
+  }
+ ],
+ "plan": {
+  "name": "Deck base plan",
+  "alloc": {
+   "C01": 50000,
+   "C02": 45000,
+   "C03": 15000,
+   "C05": 35000,
+   "C06": 22000,
+   "C07": 20000
+  },
+  "colleges": 30,
+  "showupBudget": 15000,
+  "showLift": 0.25,
+  "regLift": 0.02,
+  "referralK": 0.05,
+  "walkinRate": 0.06
+ },
+ "presets": {
+  "Last cycle (2025 actual)": {
+   "alloc": {
+    "C01": 42000,
+    "C02": 93000,
+    "C03": 59000,
+    "C04": 31000,
+    "C05": 19000,
+    "C06": 14000,
+    "C07": 16000
+   },
+   "colleges": null,
+   "showupBudget": 0,
+   "showLift": 0,
+   "regLift": 0,
+   "referralK": 0,
+   "walkinRate": 0.0649
+  },
+  "Deck base plan": {
+   "alloc": {
+    "C01": 50000,
+    "C02": 45000,
+    "C03": 15000,
+    "C05": 35000,
+    "C06": 22000,
+    "C07": 20000
+   },
+   "colleges": 30,
+   "showupBudget": 15000,
+   "showLift": 0.25,
+   "regLift": 0.02,
+   "referralK": 0.05,
+   "walkinRate": 0.06
+  },
+  "Deck stretch plan": {
+   "alloc": {
+    "C01": 50000,
+    "C02": 45000,
+    "C03": 15000,
+    "C05": 45000,
+    "C06": 22000,
+    "C07": 20000
+   },
+   "colleges": 40,
+   "showupBudget": 15000,
+   "showLift": 0.45,
+   "regLift": 0.05,
+   "referralK": 0.15,
+   "walkinRate": 0.08
+  }
+ },
+ "college_assumptions": {
+  "colleges2025": 15,
+  "costPerCollege": 2200,
+  "wave2Factor": 0.8,
+  "bandwidthCap": 40,
+  "rampShare": {
+   "3": 0.16,
+   "5": 0.2,
+   "7": 0.39,
+   "9": 0.77,
+   "11": 1.0
+  }
+ }
+}

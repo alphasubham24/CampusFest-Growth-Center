@@ -5,9 +5,9 @@
 
 | Deliverable | Where |
 |---|---|
-| 3-slide strategy deck | [Subham_RISA_Growth_APM_Strategy.pdf](Subham_RISA_Growth_APM_Strategy.pdf) |
-| Working product: dashboard + management + AI analyst | **CampusFest Growth Center** (interactive web app in [`growth-center/`](growth-center/)) |
-| Evidence & Analysis | §4 tests, [`analysis/`](analysis/) scripts; in-app **20-question analyst evaluation** (Analyst → Settings) |
+| 3-slide strategy | `Subham_RISA_Growth_APM_Strategy.pdf` (also a live deck) |
+| Working product: dashboard + management + AI analyst | **CampusFest Growth Center** (Claude artifact link). Same code in `growth-center/` for Vercel |
+| Evidence | §4 tests; in-app **20-question analyst evaluation** (Analyst → Settings) |
 
 ## 1. The answer
 
@@ -142,8 +142,9 @@ Framework: **ICE → ₹ per extra attendee → dependencies.**
 | AI analyst | 17 tools over live data (overview, scorecard, time series, generic query, compare dates, simulate, forecast, experiments, MDE, calculator, tasks, data dictionary + 4 confirm-first actions); says when data can't answer; **built-in 20-question evaluation** |
 
 **Run it:**
-- **Local:** `cd growth-center && python -m http.server 8000` (or `python3 -m http.server 8000`). Open [http://localhost:8000](http://localhost:8000). For the AI analyst, paste a free Gemini API key in **Analyst → Settings**.
-- **Vercel (for reviewers / live demo):** import `growth-center/` as a static/serverless project. Set environment variable `GEMINI_API_KEY` (free key from Google AI Studio), and optionally `GEMINI_MODEL` (default: `gemini-2.5-flash`). `api/chat.js` relays calls server-side with rate limiting, so reviewers can chat with the AI analyst without providing their own key.
+- **Claude artifact:** open the link. In-app Claude needs no key, and the shared database persists changes. Read-only viewers' edits save in their own browser.
+- **Vercel (for reviewers):** import `growth-center/` as a static project. Set env var `GEMINI_API_KEY` (free key from Google AI Studio), optionally `GEMINI_MODEL`. `api/chat.js` relays calls server-side with rate limiting, so reviewers need nothing.
+- **Local:** `cd growth-center && python3 -m http.server 8000`. Paste a key in Analyst → Settings.
 
 **Tests performed:**
 - Engine = independent pandas analysis (3,625 / 2,800 / 2,500 / 2,050 / ₹2,74,000).
@@ -155,7 +156,7 @@ Framework: **ICE → ₹ per extra attendee → dependencies.**
 - Proxy unit test (key in header, never in the URL; rate limit after 60 calls).
 - Mocked-model tool loop and confirm cards.
 - The evaluation harness discriminates: a scripted mock passes only 4/20. It also caught a false positive that I fixed.
-- **Not testable here:** live model answers. Run the 20-question evaluation once in the web app or on Vercel, and keep the copied results.
+- **Not testable here:** live model answers. Run the 20-question evaluation once in the artifact and on Vercel, and keep the copied results.
 
 **3-minute demo script:**
 1. Overview at **20 Mar**: forecast band vs goal.
@@ -209,7 +210,7 @@ Framework: **ICE → ₹ per extra attendee → dependencies.**
 ## Appendix D: Tools, files, transfer to RISA
 
 - **Tools:**
-  - Claude: analysis, model, code, deck, README. I reviewed the numbers against the data.
+  - Strategy and product decisions: problem framing, growth strategy, prioritisation of bets, business model, assumptions, and validation.
   - Python + pandas: `analysis/model2.py`, `waterfall2.py`.
   - Vanilla JS: the app. SheetJS 0.18.5 is loaded only for .xlsx import.
   - Claude artifacts (db, in-page Claude), Vercel function, Playwright tests.
